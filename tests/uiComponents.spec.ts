@@ -5,15 +5,15 @@ test.beforeEach(async ({ page }) => {
 })
 
 test.describe('Form Layouts page', () => {
-    test.describe.configure({retries:2})
+    test.describe.configure({ retries: 2 })
 
     test.beforeEach(async ({ page }) => {
         await page.getByText('Forms').click()
         await page.getByText('Form Layouts').click()
     })
 
-    test('Input Fields', async ({ page }, testInfo) => {
-        if(testInfo.retry){
+    test('Input Fields', { tag: ['@smoke', '@fields'] }, async ({ page }, testInfo) => {
+        if (testInfo.retry) {
             //clean test data
         }
         const usingTheGridEmailInput = page.locator('nb-card', { hasText: "Using the Grid" })
@@ -31,7 +31,7 @@ test.describe('Form Layouts page', () => {
         await expect(usingTheGridEmailInput).toHaveValue('test2@newtest.com')
     })
 
-    test('Radio Buttons', async ({ page }) => {
+    test('Radio Buttons', { tag: ['@smoke', '@radio'] }, async ({ page }) => {
         const usingTheGridEmailInput = page.locator('nb-card', { hasText: "Using the Grid" })
 
 

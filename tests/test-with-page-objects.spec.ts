@@ -3,8 +3,8 @@ import { faker } from '@faker-js/faker'
 
 
 
-test('Navigate to From Layouts Page', async ({ pom }) => {
-    
+test('Navigate to From Layouts Page', { tag: '@smoke' }, async ({ pom }) => {
+
     await pom.navigateTo.formLayoutsPage()
     await pom.navigateTo.datePickerPage()
     await pom.navigateTo.toasterPage()
