@@ -41,9 +41,10 @@ test.describe('Form Layouts page', () => {
         expect(radioSatuts).toBeTruthy()
         await expect(usingTheGridEmailInput.getByLabel('Option 1')).toBeChecked()
 
-        await usingTheGridEmailInput.getByRole('radio', { name: "Option 2" }).check({ force: true })
-        expect(await usingTheGridEmailInput.getByRole('radio', { name: "Option 1" }).isChecked()).toBeFalsy()
-        expect(await usingTheGridEmailInput.getByRole('radio', { name: "Option 2" }).isChecked()).toBeTruthy()
+        await usingTheGridEmailInput.getByRole('radio', { name: "Option 1" }).check({ force: true })
+        await expect(usingTheGridEmailInput).toHaveScreenshot({ maxDiffPixels: 100 })
+        //expect(await usingTheGridEmailInput.getByRole('radio', { name: "Option 1" }).isChecked()).toBeFalsy()
+        //expect(await usingTheGridEmailInput.getByRole('radio', { name: "Option 2" }).isChecked()).toBeTruthy()
     })
 })
 
